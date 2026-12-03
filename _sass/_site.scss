@@ -79,6 +79,34 @@
   color: variables.$color-grey-dark;
 }
 
+.project-videos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+
+  figure {
+    margin: 0;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+  }
+
+  figcaption {
+    margin-top: 4px;
+    color: variables.$color-grey-dark;
+    font-size: variables.$small-font-size;
+  }
+
+  @include mixins.media-query(variables.$on-mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
 .personal-photos {
   margin-bottom: variables.$spacing-unit;
   display: flex;

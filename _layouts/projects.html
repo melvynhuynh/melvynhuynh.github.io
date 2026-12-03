@@ -10,7 +10,30 @@ layout: default
     <p class="project-context">{{ project.context | markdownify | remove: "<p>" | remove: "</p>" }}</p>
     {{ project.description | markdownify }}
     {% if project.todo %}<p><span class="todo">{{ project.todo }}</span></p>{% endif %}
+    {% if project.videos %}
+      <div class="project-videos">
+        {% for video in project.videos %}
+          <figure>
+            <video
+              src="{{ '/assets/video/' | append: video.file | append: '.mp4' | relative_url }}"
+              poster="{{ '/assets/video/' | append: video.file | append: '.jpg' | relative_url }}"
+              width="{{ video.width }}"
+              height="{{ video.height }}"
+              aria-label="{{ project.title }}: {{ video.caption }}"
+              preload="none"
+              controls
+              loop
+              muted
+              playsinline
+            ></video>
+            <figcaption>{{ video.caption }}</figcaption>
+          </figure>
+        {% endfor %}
+      </div>
+    {% endif %}
   </div>
 {% endfor %}
 
 {{ content }}
+
+<script src="{{ '/assets/js/project-videos.js' | relative_url }}" defer></script>
